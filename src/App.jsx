@@ -119,8 +119,13 @@ function HomeModule({setTab}){
   ];
   return (
     <div>
-      <div style={{background:`linear-gradient(135deg, ${NAVY} 0%, #1A3060 100%)`,borderRadius:14,padding:"32px 20px 28px",display:"flex",justifyContent:"center",marginBottom:20}}>
+      <div style={{background:`linear-gradient(135deg, ${NAVY} 0%, #1A3060 100%)`,borderRadius:14,padding:"32px 20px 20px",display:"flex",flexDirection:"column",alignItems:"center",gap:12,marginBottom:20}}>
         <TASSLogo size="lg" theme="dark"/>
+        <a href="https://theapprenticeshipsuccesssystem.co.uk"
+          style={{display:"flex",alignItems:"center",gap:6,textDecoration:"none",background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",borderRadius:99,padding:"5px 14px"}}>
+          <span style={{fontSize:12}}>🏠</span>
+          <span style={{color:"rgba(255,255,255,0.8)",fontSize:11,fontWeight:700,letterSpacing:"0.05em"}}>All Modules</span>
+        </a>
       </div>
       <Card style={{borderLeft:`4px solid ${BLUE}`,background:"#EFF6FF"}}>
         <p style={{color:"#1E3A8A",fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:0.5,margin:"0 0 4px"}}>Digital and IT</p>
@@ -596,7 +601,7 @@ function CoachModule(){
     setMessages(newMsgs); setLoading(true);
     try{
       const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        model:"claude-sonnet-4-5-20250929",max_tokens:1000,
+        model:"claude-sonnet-4-20250514",max_tokens:1000,
         system:`You are the TASS Digital and IT Apprenticeship Coach — a direct, expert careers coach helping young people (16–29) in Scotland secure Digital Technology Modern Apprenticeships.
 
 Your approach:
@@ -625,9 +630,9 @@ Keep responses mobile-friendly. Use short paragraphs and bullet points.`,
         messages:newMsgs.map(m=>({role:m.role,content:m.content}))
       })});
       const data=await res.json();
-      const reply=data.content?.[0]?.text||`Error: ${error.message || "Connection issue — please try again."}`;
+      const reply=data.content?.[0]?.text||"Connection issue — please try again.";
       setMessages([...newMsgs,{role:"assistant",content:reply}]);
-    }catch{setMessages([...newMsgs,{role:"assistant",content:`Error: ${error.message || "Connection issue — please try again."}`}]);}
+    }catch{setMessages([...newMsgs,{role:"assistant",content:"Connection issue — please try again."}]);}
     setLoading(false);
   }
 
@@ -671,6 +676,11 @@ export default function TASSDigitalIT(){
             <div style={{color:"rgba(255,255,255,0.6)",fontWeight:700,fontSize:11,textTransform:"uppercase",letterSpacing:0.5}}>Digital and IT</div>
             <div style={{color:WHITE,fontSize:13,fontWeight:700,marginTop:2}}>{current?.icon} {current?.label}</div>
           </div>
+          <a href="https://theapprenticeshipsuccesssystem.co.uk" 
+            style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,textDecoration:"none",flexShrink:0,opacity:0.75,padding:"4px 6px",borderRadius:8,border:"1px solid rgba(255,255,255,0.15)"}}>
+            <span style={{fontSize:14}}>🏠</span>
+            <span style={{color:"rgba(255,255,255,0.8)",fontSize:8,fontWeight:700,textTransform:"uppercase",letterSpacing:0.5,whiteSpace:"nowrap"}}>All Modules</span>
+          </a>
         </div>
       )}
       <div style={{maxWidth:640,margin:"0 auto",padding:"20px 16px 110px"}}>
